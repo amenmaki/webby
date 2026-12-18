@@ -1,0 +1,6 @@
+{
+  "name": "HACKERS",
+  "description": "HACKERS (hackers.com) — Independent developer app store and cloud file vault with upload, verified SHA-256 downloads, and Firebase authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

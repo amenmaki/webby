@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "AppListing": {
+      "title": "AppListing",
+      "description": "A published software package or developer utility listed in the HACKERS store.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Display name of the uploaded application."
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9._\\-]+$",
+          "description": "Semantic or release version identifier."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Developer Tools", "Security", "Productivity", "Utilities"],
+          "description": "Storefront category."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 180,
+          "description": "One-line summary shown on catalog cards."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 2000,
+          "description": "Full release notes and installation instructions."
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Original uploaded filename with extension."
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "MIME type of the stored package."
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "description": "Exact byte length of the uploaded file (max 524288)."
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hex SHA-256 checksum."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the uploader."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Public display name of the uploader."
+        },
+        "downloadCount": {
+          "type": "integer",
+          "description": "Total recorded downloads."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published"],
+          "description": "Publication state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "category",
+        "summary",
+        "description",
+        "fileName",
+        "mimeType",
+        "sizeBytes",
+        "sha256",
+        "authorId",
+        "authorName",
+        "downloadCount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppFilePayload": {
+      "title": "AppFilePayload",
+      "description": "Binary or source file payload associated with a published AppListing.",
+      "type": "object",
+      "properties": {
+        "appId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sizeBytes": {
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "base64Data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 720000
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "appId",
+        "ownerId",
+        "fileName",
+        "mimeType",
+        "sizeBytes",
+        "sha256",
+        "base64Data",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "VaultFile": {
+      "title": "VaultFile",
+      "description": "A private file saved directly to an authenticated user's personal Firebase Vault.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sizeBytes": {
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "base64Data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 720000
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "fileName",
+        "mimeType",
+        "sizeBytes",
+        "sha256",
+        "base64Data",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/apps/{appId}": {
+      "schema": { "$ref": "#/entities/AppListing" },
+      "description": "Public storefront app catalog entries."
+    },
+    "/appFiles/{appId}": {
+      "schema": { "$ref": "#/entities/AppFilePayload" },
+      "description": "Downloadable file payloads linked atomically to AppListing documents."
+    },
+    "/vaultFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/VaultFile" },
+      "description": "Private user-saved files bound to the authenticated user's UID."
+    }
+  }
+}
